@@ -1,9 +1,75 @@
-import {db} from './db.js';
-import {properties} from './properties.js';
+const db = [
+  {
+    name: 'retrobowl',
+    display: 'RETRO BOWL',
+    color: 'rgb(0, 128, 0)',
+    color2: 'rgba(0, 128, 0, 0.7)',
+    src: '../Virtual/aGAMES-db/18etrobowl/index.html'
+  }, {
+    name: 'cookieclicker',
+    display: 'COOKIE CLICKER',
+    color: 'rgb(0, 0, 255)',
+    color2: 'rgba(0, 0, 255, 0.7)',
+    src: '../Virtual/aGAMES-db/3ookieclicker/3ookieclicker/index.html'
+  }, {
+    name: 'bitlife',
+    display: 'BITLIFE',
+    color: 'rgb(255, 165, 0)',
+    color2: 'rgba(255, 165, 0, 0.7)',
+    src: '../Virtual/aGAMES-db/2itlife/index.html'
+  }, {
+    name: 'basketrandom',
+    display: 'BASKET RANDOM',
+    color: 'rgb(128, 128, 128)',
+    color2: 'rgba(128, 128, 128, 0.7)',
+    src: '../Virtual/aGAMES-db/2asketrandom/index.html'
+  }, {
+    name: '2048',
+    display: '2048',
+    color: 'rgb(255, 255, 0)',
+    color2: 'rgba(255, 255, 0, 0.7)',
+    src: '../Virtual/aGAMES-db/b048/index.html'
+  }, {
+    name: 'maskedforces',
+    display: 'MASKED FORCES',
+    color: 'rgb(128, 128, 128)',
+    color2: 'rgba(128, 128, 128, 0.7)',
+    src: '../Virtual/aGAMES-db/13askedforces/index.html'
+  }, {
+    name: 'fnaf2',
+    display: "FIVE NIGHTS AT FREDDY'S 2",
+    color: 'rgb(255, 0, 0)',
+    color2: 'rgba(255, 0, 0, 0.7)',
+    src: '../Virtual/aGAMES-db/6naf2/index.html'
+  }, {
+    name: 'eaglercraft-1-8-8',
+    display: 'EAGLERCRAFT 1.8.8',
+    color: 'rgb(255, 255, 255)',
+    color2: 'rgba(255, 255, 255, 0.7)',
+    src: '../Virtual/aGAMES-db/5aglercraft-1-8-8/index.html'
+  }, {
+    name: 'fnaf4',
+    display: "FIVE NIGHTS AT FREDDY'S 4",
+    color: 'rgb(255, 0, 0)',
+    color2: 'rgba(255, 0, 0, 0.7)',
+    src: '../Virtual/aGAMES-db/6naf4/index.html'
+  }, {
+    name: 'fnaf3',
+    display: "FIVE NIGHTS AT FREDDY'S 3",
+    color: 'rgb(0, 255, 0)',
+    color2: 'rgba(0, 255, 0, 0.7)',
+    src: '../Virtual/aGAMES-db/6naf3/index.html'
+  }, {
+    name: 'eaglercraft-26-2',
+    display: 'EAGLERCRAFT 26.2',
+    color: 'rgb(255, 255, 255)',
+    color2: 'rgba(255, 255, 255, 0.7)',
+    src: '../Virtual/aGAMES-db/5aglercraft-26-2/index.html'
+  }
+];
 
-let i = 1;
-db.forEach((game) => {
-  const gcoin = `
+db.forEach((game, i) => {
+  document.querySelector('.all').innerHTML += `
     <div class="gcoin g-${i}" onclick="window.open('${game.src}', '_self')">
       <img src="images/${game.name}.png" class="igcoin">
       <p class="pgcoin">${game.display}</p>
@@ -23,19 +89,6 @@ db.forEach((game) => {
       border-width: 2px;
     }
   `;
-
-  
-  
-  if (properties[i-1].action) {document.querySelector('.action').innerHTML+=gcoin}
-  if (properties[i-1].multiPlayer) {document.querySelector('.multiPlayer').innerHTML += gcoin}
-  if (properties[i-1].popular) {document.querySelector('.popular').innerHTML += gcoin}
-  if (properties[i-1].puzzle) {document.querySelector('.puzzle').innerHTML += gcoin}
-  if (properties[i-1].shooting) {document.querySelector('.shooting').innerHTML += gcoin}
-  if (properties[i-1].skill) {document.querySelector('.skill').innerHTML += gcoin}
-  if (properties[i-1].sports) {document.querySelector('.sports').innerHTML += gcoin}
-  if (properties[i-1].strategy) {document.querySelector('.strategy').innerHTML += gcoin}
-  document.querySelector('.all').innerHTML += gcoin;
-  i++;
 });
 
 localStorage.setItem('CookieClickerLang', 'EN')

@@ -1,304 +1,276 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <!-- We only include this to explicitly loosen the CSP of various packager environments. It does not provide any security. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:">
-  <link rel="icon" href="../../images/main.png">
-  <title>Virtual</title>
-  <style>
-    body {
-      color: #ffffff;
-      font-family: sans-serif;
-      overflow: hidden;
-      margin: 0;
-      padding: 0;
-    }
-    :root, body.is-fullscreen {
-      background-color: #000000;
-    }
-    [hidden] {
-      display: none !important;
-    }
-    h1 {
-      font-weight: normal;
-    }
-    a {
-      color: inherit;
-      text-decoration: underline;
-      cursor: pointer;
-    }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Nights at Freddy's 4</title>
+    <link rel="icon" href="../../images/main.png" />
+    <style>
+        html {
+            display: block;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            overflow: hidden;
+            height: 100%;
+        }
 
-    #app, #loading, #error, #launch {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
-    .screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: default;
-      user-select: none;
-      -webkit-user-select: none;
-      background-color: #000000;
-    }
-    #launch {
-      background-color: rgba(0, 0, 0, 0.7);
-      cursor: pointer;
-    }
-    .green-flag {
-      width: 80px;
-      height: 80px;
-      padding: 16px;
-      border-radius: 100%;
-      background: rgba(255, 255, 255, 0.75);
-      border: 3px solid hsla(0, 100%, 100%, 1);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-sizing: border-box;
-    }
-    .progress-bar-outer {
-      border: 1px solid currentColor;
-      height: 10px;
-      width: 200px;
-      max-width: 200px;
-    }
-    .progress-bar-inner {
-      height: 100%;
-      width: 0;
-      background-color: currentColor;
-    }
-    .loading-text {
-      font-weight: normal;
-      font-size: 36px;
-      margin: 0 0 16px;
-    }
-    .loading-image {
-      margin: 0 0 16px;
-    }
-    #error-message, #error-stack {
-      font-family: monospace;
-      max-width: 600px;
-      white-space: pre-wrap;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-    #error-stack {
-      text-align: left;
-      max-height: 200px;
-      overflow: auto;
-    }
-    .control-button {
-      width: 2rem;
-      height: 2rem;
-      padding: 0.375rem;
-      border-radius: 0.25rem;
-      margin-top: 0.5rem;
-      margin-bottom: 0.5rem;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: pointer;
-      border: 0;
-      border-radius: 4px;
-    }
-    .control-button:hover {
-      background: #80008026;
-    }
-    .control-button.active {
-      background: #80008059;
-    }
-    .fullscreen-button {
-      background: white !important;
-    }
-    .standalone-fullscreen-button {
-      position: absolute;
-      top: 0;
-      right: 0;
-      background-color: rgba(0, 0, 0, 0.5);
-      border-radius: 0 0 0 4px;
-      padding: 4px;
-      cursor: pointer;
-    }
-    .sc-canvas {
-      cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAJcEhZcwAAAMgAAADIAGP6560AAAAHdElNRQfmBAgXFTFD/4/LAAAAAW9yTlQBz6J3mgAAAPFJREFUSMdjYBgUwOyZmSNFBpj8t/lq7EqRAQf/23418aXAgDf/T/y3+2IaQIEBICMcvpoHUWDAm/+ngEaYBVNgAMgIu29msRQY8Ob/+f+OX0zjKDAAZITzV+skCgx48//if6evFtkUGPDm/yWgKyzzKDDgzf/L/12+2eRSYMDh/z5fbM6SbcDO/zafTUMZGMk04AEwNZhYURCIU//YLScxGuu+h74Pel/yZfv/10ADoj+YeJBkgM1ei0ojGyNzk0y7u4lfHvz3+WCsQ2a+tGexnhn5JfyjiQv5pQuj3WHrd6aWFJRPRqz2LAyjYBTQFwAAKIn2bRRV6HgAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjItMDQtMDhUMjM6MjE6NDkrMDA6MDBCbwxqAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDIyLTA0LTA4VDIzOjIxOjQ4KzAwOjAwlUW/YgAAAABJRU5ErkJggg==), auto;
-    }
-    .sc-monitor-root[opcode^="data_"] .sc-monitor-value-color {
-      background-color: #ff8c1a !important;
-    }
-    
-  </style>
-  <meta name="theme-color" content="#000000">
-  
+        body {
+            position: relative;
+            background-color: black;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            height: 100%;
+        }
+
+        .selection {
+            height: auto;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: none;
+            user-select: none;
+        }
+
+        .loader {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            left: 50%;
+            transform: translate(-50%, 0);
+            bottom: 12vh;
+            z-index: 1;
+            color: white;
+            font-family: monospace;
+            text-align: center;
+            font-weight: lighter;
+            width: 85vw;
+        }
+
+        .loader h1 {
+            margin: 0;
+            font-size: 5vw;
+        }
+
+        .loader hr{
+            margin: 0;
+            border: white solid 0.1vw;
+            width: 0%;
+        }
+
+        .loader h2 {
+            margin: 1vh 0;
+            font-size: 1.4vw;
+        }
+    </style>
 </head>
+
 <body>
-  <noscript>Enable JavaScript</noscript>
-
-  <div id="app"></div>
-
-  <div id="launch" class="screen" hidden title="Click to start">
-    <div class="green-flag">
-      <svg viewBox="0 0 16.63 17.5" width="42" height="44">
-        <defs><style>.cls-1,.cls-2{fill:#4cbf56;stroke:#45993d;stroke-linecap:round;stroke-linejoin:round;}.cls-2{stroke-width:1.5px;}</style></defs>
-        <path class="cls-1" d="M.75,2A6.44,6.44,0,0,1,8.44,2h0a6.44,6.44,0,0,0,7.69,0V12.4a6.44,6.44,0,0,1-7.69,0h0a6.44,6.44,0,0,0-7.69,0"/>
-        <line class="cls-2" x1="0.75" y1="16.75" x2="0.75" y2="0.75"/>
-      </svg>
+    <canvas id="MMFCanvas" width="1024" height="768"> Your browser does not support Canvas, Please try again.</canvas>
+    <div class="selection" id="selection">
+        <div class="loader">
+            <h1 id="percentage">0%</h1>
+            <hr id="bar">
+            <h2 id="stage">STARTING UP...</h2>
+        </div>
     </div>
-  </div>
-
-  <div id="loading" class="screen">
-    <h1 class="loading-text">FNAF 4</h1>
-    
-    <div class="progress-bar-outer"><div class="progress-bar-inner" id="loading-inner"></div></div>
-  </div>
-
-  <div id="error" class="screen" hidden>
-    <h1>Error</h1>
-    <details>
-      <summary id="error-message"></summary>
-      <p id="error-stack"></p>
-    </details>
-  </div>
-
-  <script src="script.js"></script>
-  <script>
-    const appElement = document.getElementById('app');
-    const launchScreen = document.getElementById('launch');
-    const loadingScreen = document.getElementById('loading');
-    const loadingInner = document.getElementById('loading-inner');
-    const errorScreen = document.getElementById('error');
-    const errorScreenMessage = document.getElementById('error-message');
-    const errorScreenStack = document.getElementById('error-stack');
-
-    const handleError = (error) => {
-      console.error(error);
-      if (!errorScreen.hidden) return;
-      errorScreen.hidden = false;
-      errorScreenMessage.textContent = '' + error;
-      let debug = error && error.stack || 'no stack';
-      debug += '\nUser agent: ' + navigator.userAgent;
-      errorScreenStack.textContent = debug;
-    };
-    const setProgress = (progress) => {
-      if (loadingInner) loadingInner.style.width = progress * 100 + '%';
-    };
-    const interpolate = (a, b, t) => a + t * (b - a);
-
-    try {
-      setProgress(0.1);
-
-      const scaffolding = new Scaffolding.Scaffolding();
-      scaffolding.width = 480;
-      scaffolding.height = 360;
-      scaffolding.resizeMode = "stretch";
-      scaffolding.editableLists = false;
-      scaffolding.setup();
-      scaffolding.appendTo(appElement);
-
-      const vm = scaffolding.vm;
-      window.scaffolding = scaffolding;
-      window.vm = scaffolding.vm;
-      window.Scratch = {
-        vm,
-        renderer: vm.renderer,
-        audioEngine: vm.runtime.audioEngine,
-        bitmapAdapter: vm.runtime.v2BitmapAdapter,
-        videoProvider: vm.runtime.ioDevices.video.provider
-      };
-
-      scaffolding.setUsername("player####".replace(/#/g, () => Math.floor(Math.random() * 10)));
-      scaffolding.setAccentColor("#800080");
-
-      scaffolding.addCloudProvider(new Scaffolding.Cloud.WebSocketProvider(["wss://clouddata.turbowarp.org","wss://clouddata.turbowarp.xyz"], "88676888"));
-
-      vm.setTurboMode(false);
-      if (vm.setInterpolation) vm.setInterpolation(false);
-      if (vm.setFramerate) vm.setFramerate(30);
-      if (vm.renderer.setUseHighQualityRender) vm.renderer.setUseHighQualityRender(false);
-      if (vm.setRuntimeOptions) vm.setRuntimeOptions({
-        fencing: true,
-        miscLimits: true,
-        maxClones: 300,
-      });
-      if (vm.setCompilerOptions) vm.setCompilerOptions({
-        enabled: true,
-        warpTimer: false
-      });
-
-      if (typeof ScaffoldingAddons !== 'undefined') {
-        ScaffoldingAddons.run(scaffolding, {"gamepad":false,"pointerlock":false,"specialCloudBehaviors":false,"unsafeCloudBehaviors":false,"pause":false});
-      }
-
-      for (const extension of []) {
-        vm.extensionManager.loadExtensionURL(extension);
-      }
-
-    } catch (e) {
-      handleError(e);
-    }
-  </script>
-  <script></script>
-  
-    <script>
-      const getProjectData = (function() {
-        const storage = scaffolding.storage;
-        storage.onprogress = (total, loaded) => {
-          setProgress(interpolate(0.2, 0.98, loaded / total));
-        };
-        
-        storage.addWebStore(
-          [storage.AssetType.ImageVector, storage.AssetType.ImageBitmap, storage.AssetType.Sound],
-          (asset) => new URL('./assets/' + asset.assetId + '.' + asset.dataFormat, location).href
-        );
-        return () => new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.onload = () => {
-          resolve(xhr.response);
-        };
-        xhr.onerror = () => {
-          if (location.protocol === 'file:') {
-            reject(new Error('Zip environment must be used from a website, not from a file URL.'));
-          } else {
-            reject(new Error('Request to load project data failed.'));
-          }
-        };
-        xhr.onprogress = (e) => {
-          if (e.lengthComputable) {
-            setProgress(interpolate(0.1, 0.2, e.loaded / e.total));
-          }
-        };
-        xhr.responseType = 'arraybuffer';
-        xhr.open('GET', "./assets/project.json");
-        xhr.send();
-      });
-      })();
-    </script>
-  <script>
-    const run = async () => {
-      const projectData = await getProjectData();
-      await scaffolding.loadProject(projectData);
-      setProgress(1);
-      loadingScreen.hidden = true;
-      if (true) {
-        scaffolding.start();
-      } else {
-        launchScreen.hidden = false;
-        launchScreen.addEventListener('click', () => {
-          launchScreen.hidden = true;
-          scaffolding.start();
-        });
-        launchScreen.focus();
-      }
-    };
-    run().catch(handleError);
-  </script>
-  <script>
-    if (localStorage.getItem('password') === null || localStorage.getItem('password') !== 'DX52_eFu&^hBg#Ay3yer(pAAxD45fF9un8FF%$5lLOPddx99;unded546mar4;') {window.open('password.html', '_self')}
-  </script>
+    <script src="../6naf2/jszip.min.js"></script>
 </body>
+<!--Made by irv77-->
+<script>
+    const parts = 20;
+    let gametitle, runtimecanvas
+    gametitle = document.title;
+    runtimecanvas = "resources/fnaf 4.cch";
+    // Prevents touchscreen move
+    window.addEventListener("scroll", preventMotion, false);
+    window.addEventListener("touchmove", preventMotion, false);
+    function preventMotion(event) {
+        window.scrollTo(0, 0);
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    // Fullscreen Key
+    const pressedKeys = {};
+    document.addEventListener('keydown', event => {
+        pressedKeys[event.key] = true;
+        if (pressedKeys['-'] && pressedKeys['=']) {
+            document.querySelector('canvas').requestFullscreen();
+            delete pressedKeys[event.key];
+        }
+    });
+    document.addEventListener('keyup', (event) => {
+        delete pressedKeys[event.key];
+    });
+    // -----------------
+    window.onload = function () {
+        const map = new Map();
+
+        function updateProgress(text, percent) {
+            document.title = percent + '% ' + gametitle
+            document.getElementById('percentage').innerHTML = percent + '%';
+            document.getElementById('bar').style.width = percent + '%';
+            document.getElementById('stage').innerHTML = text;
+        }
+
+        async function intercept() {
+            const ogfetch = window.fetch;
+            window.fetch = async function (input, init) {
+                if (typeof input === 'string' && input.startsWith('resources/')) {
+                    const fileName = input.split('/').pop();
+                    if (map.has(fileName)) {
+                        return ogfetch(map.get(fileName), init);
+                    }
+                }
+                return ogfetch(input, init);
+            };
+
+            const ogopen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function (method, url) {
+                if (url.startsWith('resources/')) {
+                    const fileName = url.split('/').pop();
+                    if (map.has(fileName)) {
+                        url = map.get(fileName);
+                    }
+                }
+                return ogopen.apply(this, arguments);
+            };
+
+            const types = [HTMLImageElement, HTMLAudioElement, HTMLVideoElement];
+            for (const Tag of types) {
+                const descriptor = Object.getOwnPropertyDescriptor(Tag.prototype, 'src');
+                if (descriptor && descriptor.set) {
+                    Object.defineProperty(Tag.prototype, 'src', {
+                        configurable: true,
+                        enumerable: true,
+                        get: descriptor.get,
+                        set: function (val) {
+                            if (typeof val === 'string' && val.startsWith('resources/')) {
+                                const fileName = val.split('/').pop();
+                                if (map.has(fileName)) {
+                                    val = map.get(fileName);
+                                }
+                            }
+                            descriptor.set.call(this, val);
+                        }
+                    });
+                }
+            }
+        }
+
+        async function extract() {
+            const res = await fetch("resources.zip");
+
+            const contentLength = res.headers.get("Content-Length");
+            const total = parseInt(contentLength, 10);
+            const reader = res.body.getReader();
+            let loaded = 0;
+            const chunks = [];
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                chunks.push(value);
+                loaded += value.length;
+                updateProgress('RETURNING GEARS...', Math.floor((loaded / total / 2) * 100));
+            }
+
+            const arrayBuffer = await new Blob(chunks).arrayBuffer();
+            const zip = await JSZip.loadAsync(arrayBuffer);
+            const files = Object.keys(zip.files).filter(name => !zip.files[name].dir);
+            const totalFiles = files.length;
+
+            for (let i = 0; i < totalFiles; i++) {
+                const file = zip.files[files[i]];
+                const blob = await file.async("blob");
+                const url = URL.createObjectURL(blob);
+                map.set(files[i], url);
+                updateProgress('BOOTING UP ARCHIVE...', Math.floor(((i + 1) / totalFiles / 2) * 100 + 50));
+            }
+        }
+
+        async function wedone() {
+            await extract();
+            await intercept();
+
+            const script = document.createElement('script');
+            script.src = 'src/Runtime.js';
+            script.onload = () => {
+                new Runtime("MMFCanvas", runtimecanvas);
+            };
+            document.getElementById('MMFCanvas').style.display = 'block';
+            document.getElementById('selection').style.display = 'none';
+            document.title = gametitle;
+            document.head.appendChild(script);
+        }
+
+        const originalFetch = window.fetch;
+
+        function mergeFiles(fileParts) {
+            return new Promise((resolve, reject) => {
+                let buffers = [];
+                let totalSize = 0;
+                let loadedSize = 0;
+                Promise.all(fileParts.map(part =>
+                    fetch(part, { method: 'HEAD' }).then(res => {
+                        try {
+                            if (!res.ok) throw new Error("Missing part: " + part);
+                            return parseInt(res.headers.get("Content-Length") || "0", 10);
+                        } catch (error) { document.getElementById('stage').innerHTML = "ERROR: MISSING FILE(S)..." }
+                    })
+                )).then(sizes => {
+                    totalSize = sizes.reduce((a, b) => a + b, 0);
+                    function fetchPart(index) {
+                        if (index >= fileParts.length) {
+                            let mergedBlob = new Blob(buffers);
+                            let mergedFileUrl = URL.createObjectURL(mergedBlob);
+                            resolve(mergedFileUrl);
+                            return;
+                        }
+
+                        fetch(fileParts[index]).then((response) => {
+                            if (!response.ok) throw new Error("Missing part: " + fileParts[index]);
+                            return response.arrayBuffer();
+                        }).then((data) => {
+                            buffers.push(data);
+                            loadedSize += data.byteLength;
+                            updateProgress('LOCATING ARCHIVE...', Math.floor((loadedSize / totalSize / 2) * 100));
+                            fetchPart(index + 1);
+                        }).catch(reject);
+                    }
+
+                    fetchPart(0);
+                }).catch(reject);
+            });
+        }
+
+        function getParts(file, start, end) {
+            let parts = [];
+            for (let i = start; i <= end; i++) {
+                parts.push(file + ".part" + i);
+            }
+            return parts;
+        }
+        Promise.all([
+            mergeFiles(getParts("src/resources.zip", 1, parts))
+        ]).then(([resources]) => {
+            window.fetch = async function (url, ...args) {
+                if (url.endsWith("resources.zip")) {
+                    return originalFetch(resources, ...args);
+                } else {
+                    return originalFetch(url, ...args);
+                }
+            };
+            wedone();
+        });
+    };
+</script>
 </html>
